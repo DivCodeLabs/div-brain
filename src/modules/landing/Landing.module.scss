@@ -1,0 +1,183 @@
+@use "@/styles/abstracts" as *;
+
+// ─── Landing design tokens — LIGHT (default) ─────────────────────────────────
+// Prefixed --lp-* to avoid collisions. Clean, minimal, trustworthy.
+
+:global(:root) {
+  // Backgrounds
+  --lp-bg:           #f0f5fb;
+  --lp-bg-alt:       #e7eef8;
+  --lp-bg-card:      rgba(255, 255, 255, 0.7);
+  --lp-bg-card-2:    rgba(255, 255, 255, 0.92);
+  --lp-bg-card-3:    #ffffff;
+
+  // Borders
+  --lp-border:       rgba(0, 0, 0, 0.08);
+  --lp-border-2:     rgba(0, 0, 0, 0.14);
+
+  // Typography
+  --lp-t-bright:     #0d1421;
+  --lp-t-strong:     #1b2b3e;
+  --lp-t-body:       #3a5068;
+  --lp-t-muted:      #6b809a;
+  --lp-t-dim:        #96aabf;
+
+  // Ambient / glow
+  --lp-nav-bg-scrolled: rgba(240, 245, 251, 0.92);
+  --lp-ambient-orb-1:   rgba(36, 187, 229, 0.08);
+  --lp-ambient-orb-2:   rgba(84, 143, 204, 0.07);
+  --lp-ambient-orb-3:   rgba(98, 196, 176, 0.06);
+  --lp-ambient-grid:    rgba(0, 0, 0, 0.04);
+
+  // Brand (same in both themes)
+  --lp-aq:           #62c4b0;
+  --lp-cy:           #24bbe5;
+  --lp-bl:           #548fcc;
+  --lp-glow:         #24bbe5;
+  --lp-gradient:     linear-gradient(115deg, #62c4b0, #24bbe5, #548fcc);
+
+  // Layout
+  --lp-container:    1200px;
+  --lp-section-py:   clamp(72px, 9vw, 120px);
+  --lp-radius:       16px;
+  --lp-radius-lg:    24px;
+  --lp-nav-h:        68px;
+
+  // Reveal animation
+  --lp-reveal-dur:   0.65s;
+  --lp-reveal-ease:  cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+// ─── Landing design tokens — DARK (deep ocean) ───────────────────────────────
+// Elegant, technological, fluid — jellyfish inspiration.
+
+:global([data-theme="dark"]) {
+  // Backgrounds
+  --lp-bg:           #060a11;
+  --lp-bg-alt:       #080d16;
+  --lp-bg-card:      rgba(255, 255, 255, 0.022);
+  --lp-bg-card-2:    rgba(255, 255, 255, 0.04);
+  --lp-bg-card-3:    rgba(255, 255, 255, 0.06);
+
+  // Borders
+  --lp-border:       rgba(255, 255, 255, 0.08);
+  --lp-border-2:     rgba(255, 255, 255, 0.13);
+
+  // Typography
+  --lp-t-bright:     #eef4fb;
+  --lp-t-strong:     #dce6f1;
+  --lp-t-body:       #9fb0c4;
+  --lp-t-muted:      #6a7c91;
+  --lp-t-dim:        #4c5b6b;
+
+  // Ambient / glow
+  --lp-nav-bg-scrolled: rgba(6, 10, 17, 0.88);
+  --lp-ambient-orb-1:   rgba(36, 187, 229, 0.22);
+  --lp-ambient-orb-2:   rgba(84, 143, 204, 0.18);
+  --lp-ambient-orb-3:   rgba(98, 196, 176, 0.15);
+  --lp-ambient-grid:    rgba(255, 255, 255, 0.025);
+}
+
+// ─── Accent glow variants ─────────────────────────────────────────────────────
+// Applied via data-accent-glow on the .landing element.
+// CSS custom properties cascade down to all children (Ambient orbs, Hero glow, etc.)
+// Higher specificity (.class + [attr]) overrides :root and [data-theme] definitions.
+
+.landing[data-accent-glow="turquoise"] {
+  --lp-glow:      #24bbe5;
+  --lp-gradient:  linear-gradient(115deg, #1ac8e0, #24bbe5, #18b8d0);
+  // Orbs shift to pure-cyan in both themes
+  --lp-ambient-orb-1: rgba(36, 187, 229, 0.22);
+  --lp-ambient-orb-2: rgba(36, 210, 235, 0.16);
+  --lp-ambient-orb-3: rgba(24, 195, 218, 0.12);
+}
+
+.landing[data-accent-glow="blue"] {
+  --lp-glow:      #548fcc;
+  --lp-gradient:  linear-gradient(115deg, #3a6ab0, #548fcc, #6aa2de);
+  // Orbs shift to pure-blue
+  --lp-ambient-orb-1: rgba(84, 143, 204, 0.22);
+  --lp-ambient-orb-2: rgba(63, 115, 178, 0.18);
+  --lp-ambient-orb-3: rgba(84, 143, 204, 0.14);
+}
+
+// "mixed" = default tokens already defined in :root above — no override needed
+
+// Restore light-mode opacity for glow variants (prevents garish orbs on light bg)
+:global(:root) {
+  .landing[data-accent-glow="turquoise"],
+  .landing[data-accent-glow="blue"] {
+    --lp-ambient-orb-1: rgba(36, 187, 229, 0.07);
+    --lp-ambient-orb-2: rgba(84, 143, 204, 0.06);
+    --lp-ambient-orb-3: rgba(24, 195, 218, 0.05);
+  }
+}
+
+:global([data-theme="dark"]) {
+  // Dark-mode values are set by the per-variant rules above — no override needed
+}
+
+// ─── Landing root ─────────────────────────────────────────────────────────────
+
+.landing {
+  position: relative;
+  min-height: 100dvh;
+  background: var(--lp-bg);
+  color: var(--lp-t-body);
+  font-family: var(--font-sans);
+  overflow-x: hidden;
+  isolation: isolate;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+// ─── Section container ────────────────────────────────────────────────────────
+
+.container {
+  width: 100%;
+  max-width: var(--lp-container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+// ─── Scroll reveal ────────────────────────────────────────────────────────────
+
+:global(.reveal) {
+  opacity: 0;
+  transform: translateY(28px);
+  transition:
+    opacity var(--lp-reveal-dur) var(--lp-reveal-ease),
+    transform var(--lp-reveal-dur) var(--lp-reveal-ease);
+
+  &:global(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+:global(.reveal-scale) {
+  opacity: 0;
+  transform: scale(0.94) translateY(20px);
+  transition:
+    opacity var(--lp-reveal-dur) var(--lp-reveal-ease),
+    transform var(--lp-reveal-dur) var(--lp-reveal-ease);
+
+  &:global(.is-in) {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+// Stagger delays for groups
+:global(.reveal-group) > :global(*):nth-child(1) { transition-delay: 0ms; }
+:global(.reveal-group) > :global(*):nth-child(2) { transition-delay: 80ms; }
+:global(.reveal-group) > :global(*):nth-child(3) { transition-delay: 160ms; }
+:global(.reveal-group) > :global(*):nth-child(4) { transition-delay: 240ms; }
+:global(.reveal-group) > :global(*):nth-child(5) { transition-delay: 320ms; }
+:global(.reveal-group) > :global(*):nth-child(6) { transition-delay: 400ms; }
+
+// ─── Landing keyframes ────────────────────────────────────────────────────────
+
+@keyframes lp-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}

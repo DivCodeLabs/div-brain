@@ -1,0 +1,87 @@
+@use "@/styles/abstracts" as *;
+
+.section {
+  padding-block: var(--lp-section-py);
+  position: relative;
+}
+
+.inner {
+  max-width: var(--lp-container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+.head {
+  text-align: center;
+  max-width: 580px;
+  margin-inline: auto;
+  margin-bottom: 64px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lp-aq);
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--lp-t-bright);
+  margin-bottom: 16px;
+}
+
+.sub {
+  font-size: 17px;
+  color: var(--lp-t-body);
+  line-height: 1.65;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+
+  @include bp-max(lg) { grid-template-columns: repeat(2, 1fr); }
+  @include bp-max(sm) { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--lp-bg-card);
+  border: 1px solid var(--lp-border);
+  border-radius: var(--lp-radius);
+  padding: 32px 24px;
+  text-align: center;
+  transition: border-color 0.25s, background 0.25s;
+
+  &:hover {
+    border-color: var(--lp-border-2);
+    background: var(--lp-bg-card-2);
+  }
+}
+
+.value {
+  font-size: clamp(36px, 5vw, 52px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  line-height: 1;
+  background: var(--lp-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  margin-bottom: 12px;
+}
+
+.label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lp-t-body);
+  line-height: 1.4;
+}

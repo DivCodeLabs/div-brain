@@ -1,0 +1,146 @@
+@use "@/styles/abstracts" as *;
+
+.footer {
+  border-top: 1px solid var(--lp-border);
+  padding-top: 64px;
+  padding-bottom: 32px;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+.inner {
+  max-width: var(--lp-container);
+  margin-inline: auto;
+}
+
+// ─── Top grid ─────────────────────────────────────────────────────────────────
+
+.grid {
+  display: grid;
+  grid-template-columns: 1.5fr repeat(3, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--lp-border);
+
+  @include bp-max(lg) { grid-template-columns: 1fr 1fr; }
+  @include bp-max(sm) { grid-template-columns: 1fr; }
+}
+
+// ─── Brand column ─────────────────────────────────────────────────────────────
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+
+  svg { width: 28px; height: 28px; }
+
+  span {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--lp-t-bright);
+  }
+}
+
+.tagline {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--lp-t-body);
+  max-width: 260px;
+}
+
+.social {
+  display: flex;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.socialLink {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--lp-border);
+  background: var(--lp-bg-card);
+  display: grid;
+  place-items: center;
+  color: var(--lp-t-muted);
+  text-decoration: none;
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+
+  &:hover {
+    border-color: var(--lp-border-2);
+    color: var(--lp-t-bright);
+    background: var(--lp-bg-card-2);
+  }
+}
+
+// ─── Nav columns ──────────────────────────────────────────────────────────────
+
+.col {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.colLabel {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--lp-t-strong);
+}
+
+.colLinks {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  a {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--lp-t-body);
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover { color: var(--lp-t-bright); }
+  }
+}
+
+// ─── Bottom bar ───────────────────────────────────────────────────────────────
+
+.bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding-top: 28px;
+  flex-wrap: wrap;
+
+  @include bp-max(sm) { flex-direction: column; text-align: center; }
+}
+
+.copy {
+  font-size: 13px;
+  color: var(--lp-t-dim);
+}
+
+.barLinks {
+  display: flex;
+  gap: 20px;
+
+  a {
+    font-size: 13px;
+    color: var(--lp-t-dim);
+    text-decoration: none;
+    transition: color 0.2s;
+
+    &:hover { color: var(--lp-t-body); }
+  }
+}

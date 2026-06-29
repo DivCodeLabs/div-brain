@@ -1,0 +1,277 @@
+// DivCode — Dashboard Tweaks Panel (dev-only)
+// Always glassmorphism regardless of theme, similar to LandingPreviewPanel.
+
+$panel-bg: rgba(10, 14, 22, 0.96);
+$hair:      rgba(255, 255, 255, 0.08);
+$hair-2:    rgba(255, 255, 255, 0.13);
+$cyan:      #24bbe5;
+
+// ─── Panel shell ─────────────────────────────────────────────────────────────
+
+.panel {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  z-index: 2000;
+  width: 272px;
+  max-height: calc(100vh - 32px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 16px;
+  border: 1px solid $hair-2;
+  background: $panel-bg;
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.06) inset, 0 20px 60px rgba(0, 0, 0, 0.6);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+// ─── Header ──────────────────────────────────────────────────────────────────
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 14px 12px 16px;
+  border-bottom: 1px solid $hair;
+  flex-shrink: 0;
+  cursor: default;
+  user-select: none;
+}
+
+.devBadge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  letter-spacing: 0.10em;
+  text-transform: uppercase;
+  color: $cyan;
+}
+
+.devDot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: $cyan;
+  box-shadow: 0 0 6px $cyan;
+}
+
+.collapseBtn {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 7px;
+  border: 1px solid $hair;
+  background: rgba(255, 255, 255, 0.05);
+  color: rgba(255, 255, 255, 0.45);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.1);
+    color: rgba(255, 255, 255, 0.8);
+  }
+}
+
+// ─── Body ─────────────────────────────────────────────────────────────────────
+
+.body {
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  scrollbar-width: thin;
+  scrollbar-color: $hair transparent;
+
+  &::-webkit-scrollbar { width: 6px; }
+  &::-webkit-scrollbar-thumb { background: $hair; border-radius: 4px; }
+}
+
+// ─── Section ─────────────────────────────────────────────────────────────────
+
+.section {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.3);
+  padding-top: 4px;
+}
+
+// ─── Control row ─────────────────────────────────────────────────────────────
+
+.row {
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.label {
+  font-size: 11.5px;
+  font-weight: 600;
+  color: rgba(255, 255, 255, 0.55);
+}
+
+// ─── Chip group (segmented buttons) ──────────────────────────────────────────
+
+.chips {
+  display: flex;
+  gap: 6px;
+}
+
+.chip {
+  flex: 1;
+  padding: 7px 10px;
+  border-radius: 8px;
+  border: 1px solid $hair;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.45);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+  text-align: center;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.75);
+  }
+
+  &.active {
+    background: rgba(36, 187, 229, 0.14);
+    border-color: rgba(36, 187, 229, 0.5);
+    color: $cyan;
+  }
+}
+
+// ─── Color swatches ──────────────────────────────────────────────────────────
+
+.swatches {
+  display: flex;
+  gap: 8px;
+}
+
+.swatch {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition: transform 0.15s, box-shadow 0.15s;
+
+  &:hover { transform: scale(1.1); }
+
+  &.active {
+    border-color: rgba(255, 255, 255, 0.8);
+    box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.25);
+  }
+}
+
+// ─── Toggle ──────────────────────────────────────────────────────────────────
+
+.toggleRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.toggle {
+  position: relative;
+  width: 34px;
+  height: 19px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.15);
+  cursor: pointer;
+  transition: background 0.15s;
+  padding: 0;
+
+  &[data-on="1"] { background: $cyan; }
+
+  i {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+    width: 15px;
+    height: 15px;
+    border-radius: 50%;
+    background: #fff;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+    transition: transform 0.15s;
+  }
+
+  &[data-on="1"] i { transform: translateX(15px); }
+}
+
+// ─── Slider ──────────────────────────────────────────────────────────────────
+
+.sliderRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.sliderVal {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.35);
+  font-variant-numeric: tabular-nums;
+}
+
+.slider {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+  outline: none;
+  margin-top: 4px;
+
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: $cyan;
+    box-shadow: 0 0 6px rgba(36, 187, 229, 0.6);
+    cursor: pointer;
+  }
+
+  &::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: $cyan;
+    border: none;
+    cursor: pointer;
+  }
+}
+
+// ─── Reset button ─────────────────────────────────────────────────────────────
+
+.resetBtn {
+  width: 100%;
+  padding: 9px;
+  border-radius: 9px;
+  border: 1px solid $hair;
+  background: rgba(255, 255, 255, 0.04);
+  color: rgba(255, 255, 255, 0.35);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  margin-top: 4px;
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: rgba(255, 255, 255, 0.65);
+  }
+}

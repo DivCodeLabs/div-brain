@@ -1,0 +1,371 @@
+// DivCode — Sidebar styles (dark slate, always inverse)
+
+@use "@/styles/abstracts" as *;
+
+// ─── Shell ────────────────────────────────────────────────────────
+
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: var(--sidebar-w);
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: var(--sidebar-bg);
+  border-right: 1px solid var(--sidebar-border);
+  transition: width var(--dur-slow) var(--ease-out);
+  overflow: hidden;
+
+  &.collapsed {
+    width: var(--sidebar-w-collapsed);
+  }
+
+  @include mobile {
+    transform: translateX(-100%);
+    transition:
+      transform var(--dur-slow) var(--ease-out),
+      width var(--dur-slow) var(--ease-out);
+
+    &.mobileOpen {
+      transform: translateX(0);
+    }
+  }
+}
+
+// ─── Brand header ─────────────────────────────────────────────────
+
+.brand {
+  @include flex(center, flex-start, $space-3);
+  height: var(--topbar-h);
+  padding: 0 $space-4;
+  border-bottom: 1px solid var(--sidebar-border);
+  flex-shrink: 0;
+  position: relative;
+}
+
+.brandIso {
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 8px rgba(36, 187, 229, 0.4));
+}
+
+.brandName {
+  font-size: var(--text-md);
+  font-weight: $fw-bold;
+  letter-spacing: $ls-tighter;
+  color: var(--sidebar-fg-strong);
+  white-space: nowrap;
+  overflow: hidden;
+
+  span {
+    font-weight: $fw-light;
+    color: var(--sidebar-fg);
+  }
+}
+
+.collapseBtn {
+  @include flex-center;
+  margin-left: auto;
+  width: 28px;
+  height: 28px;
+  flex-shrink: 0;
+  border-radius: $radius-md;
+  color: var(--sidebar-fg);
+  @include transition(background, color);
+
+  &:hover {
+    background: var(--sidebar-hover);
+    color: var(--sidebar-fg-strong);
+  }
+}
+
+// ─── Navigation ───────────────────────────────────────────────────
+
+.nav {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: $space-3 $space-2;
+  @include scrollbar-hidden;
+}
+
+.navFooter {
+  padding: $space-2;
+  border-top: 1px solid var(--sidebar-border);
+}
+
+.sectionLabel {
+  padding: $space-2 $space-3 $space-1;
+  font-size: var(--text-xs);
+  font-weight: $fw-bold;
+  letter-spacing: $ls-wider;
+  text-transform: uppercase;
+  color: var(--sidebar-fg);
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+// ─── Nav items ────────────────────────────────────────────────────
+
+.navItem {
+  @include flex(center, flex-start, $space-3);
+  width: 100%;
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+  color: var(--sidebar-fg);
+  font-size: var(--text-sm);
+  font-weight: $fw-medium;
+  white-space: nowrap;
+  overflow: hidden;
+  @include transition(background, color);
+  position: relative;
+
+  &:hover {
+    background: var(--sidebar-hover);
+    color: var(--sidebar-fg-strong);
+  }
+
+  &.active {
+    background: var(--sidebar-active);
+    color: var(--sidebar-fg-strong);
+
+    .navIcon {
+      color: var(--brand-celeste);
+    }
+  }
+}
+
+.navIcon {
+  flex-shrink: 0;
+  width: 19px;
+  height: 19px;
+  display: grid;
+  place-items: center;
+  @include transition(color);
+}
+
+.navLabel {
+  flex: 1;
+  @include truncate;
+}
+
+.navCaret {
+  flex-shrink: 0;
+  color: var(--sidebar-fg);
+  transition: transform var(--dur-base) var(--ease-out);
+
+  &.open {
+    transform: rotate(180deg);
+  }
+}
+
+.navBadgeDot {
+  position: absolute;
+  top: 8px;
+  right: 10px;
+  width: 6px;
+  height: 6px;
+  border-radius: $radius-full;
+  background: var(--brand-celeste);
+}
+
+// ─── Submenu ──────────────────────────────────────────────────────
+
+.navGroup { }
+
+.navSub {
+  margin-top: $space-1;
+  padding-left: $space-8;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.navSubItem {
+  @include flex(center, flex-start, $space-2);
+  width: 100%;
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+  color: var(--sidebar-fg);
+  font-size: var(--text-sm);
+  font-weight: $fw-medium;
+  @include transition(background, color);
+
+  &:hover {
+    background: var(--sidebar-hover);
+    color: var(--sidebar-fg-strong);
+  }
+
+  &.active {
+    color: var(--brand-celeste);
+    background: var(--sidebar-active);
+  }
+}
+
+.navSubDot {
+  width: 5px;
+  height: 5px;
+  border-radius: $radius-full;
+  background: currentColor;
+  flex-shrink: 0;
+  opacity: 0.5;
+
+  .navSubItem.active & {
+    opacity: 1;
+  }
+}
+
+// ─── User section ─────────────────────────────────────────────────
+
+.spacer { flex: 1; }
+
+.userWrap {
+  position: relative;
+  padding: $space-2;
+  border-top: 1px solid var(--sidebar-border);
+  flex-shrink: 0;
+}
+
+.userBtn {
+  @include flex(center, flex-start, $space-3);
+  width: 100%;
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+  @include transition(background);
+
+  &:hover, &.open {
+    background: var(--sidebar-hover);
+  }
+}
+
+.userAvatar {
+  width: 32px;
+  height: 32px;
+  border-radius: $radius-full;
+  background: var(--brand-gradient);
+  @include flex-center;
+  flex-shrink: 0;
+  font-size: var(--text-xs);
+  font-weight: $fw-bold;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+.userMeta {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.userName {
+  font-size: var(--text-sm);
+  font-weight: $fw-semibold;
+  color: var(--sidebar-fg-strong);
+  @include truncate;
+}
+
+.userRole {
+  font-size: var(--text-xs);
+  color: var(--sidebar-fg);
+  @include truncate;
+}
+
+// ─── Premium skin overrides ───────────────────────────────────────
+// [data-skin="premium"] on <html> (synced by DashboardLayout)
+
+:global([data-skin="premium"][data-theme="dark"]) .sidebar {
+  background: rgba(8, 13, 22, 0.55);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border-right-color: rgba(255, 255, 255, 0.08);
+  --sidebar-fg:          #9fb0c4;
+  --sidebar-fg-strong:   #eef4fb;
+  --sidebar-hover:       rgba(255, 255, 255, 0.06);
+  --sidebar-active:      rgba(36, 187, 229, 0.16);
+  --sidebar-border:      rgba(255, 255, 255, 0.08);
+}
+
+:global([data-skin="premium"][data-theme="light"]) .sidebar {
+  background: rgba(255, 255, 255, 0.62);
+  backdrop-filter: blur(22px) saturate(150%);
+  -webkit-backdrop-filter: blur(22px) saturate(150%);
+  border-right-color: rgba(16, 33, 56, 0.08);
+  --sidebar-fg:          #51627a;
+  --sidebar-fg-strong:   #0e1a27;
+  --sidebar-hover:       rgba(16, 33, 56, 0.05);
+  --sidebar-active:      rgba(36, 187, 229, 0.14);
+  --sidebar-border:      rgba(16, 33, 56, 0.08);
+}
+
+:global([data-skin="premium"]) .navItem.active {
+  box-shadow: inset 2px 0 0 var(--brand-celeste);
+}
+
+// ─── User popover menu ────────────────────────────────────────────
+
+.userMenu {
+  position: absolute;
+  bottom: calc(100% + $space-2);
+  left: $space-2;
+  right: $space-2;
+  background: var(--surface-raised);
+  border: 1px solid var(--border-default);
+  border-radius: $radius-lg;
+  box-shadow: var(--shadow-lg);
+  padding: $space-2;
+  animation: scale-in var(--dur-base) var(--ease-out);
+  z-index: 200;
+}
+
+.userMenuCard {
+  @include flex(center, flex-start, $space-3);
+  padding: $space-3;
+  border-bottom: 1px solid var(--border-subtle);
+  margin-bottom: $space-2;
+}
+
+.userMenuName {
+  font-size: var(--text-sm);
+  font-weight: $fw-semibold;
+  color: var(--text-strong);
+  @include flex(center, flex-start, $space-1);
+}
+
+.userMenuRole {
+  font-size: var(--text-xs);
+  color: var(--text-muted);
+  margin-top: 2px;
+}
+
+.userMenuSep {
+  height: 1px;
+  background: var(--border-subtle);
+  margin: $space-2 0;
+}
+
+.userMenuItem {
+  @include flex(center, flex-start, $space-3);
+  width: 100%;
+  padding: $space-2 $space-3;
+  border-radius: $radius-md;
+  font-size: var(--text-sm);
+  font-weight: $fw-medium;
+  color: var(--text-body);
+  @include transition(background, color);
+
+  &:hover {
+    background: var(--surface-hover);
+    color: var(--text-strong);
+  }
+
+  &.danger {
+    color: var(--danger-fg);
+    &:hover { background: var(--danger-surface); }
+  }
+}

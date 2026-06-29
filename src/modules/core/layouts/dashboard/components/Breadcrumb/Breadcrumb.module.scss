@@ -1,0 +1,32 @@
+// DivCode — Breadcrumb styles
+
+@use "@/styles/abstracts" as *;
+
+.breadcrumb {
+  @include flex(center, flex-start, $space-1);
+  flex-wrap: wrap;
+}
+
+.item {
+  @include flex(center, flex-start, $space-1);
+  font-size: var(--text-sm);
+}
+
+.link {
+  color: var(--text-muted);
+  font-weight: $fw-medium;
+  @include transition(color);
+
+  &:hover { color: var(--text-body); }
+}
+
+.separator {
+  color: var(--border-default);
+  display: grid;
+  place-items: center;
+}
+
+.current {
+  color: var(--text-strong);
+  font-weight: $fw-semibold;
+}

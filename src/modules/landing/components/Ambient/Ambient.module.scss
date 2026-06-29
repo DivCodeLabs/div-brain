@@ -1,0 +1,63 @@
+.ambient {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(var(--lp-ambient-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--lp-ambient-grid) 1px, transparent 1px);
+  background-size: 60px 60px;
+  transition: background-image 0.3s ease;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(72px);
+  pointer-events: none;
+  will-change: transform;
+  animation: lp-drift 14s ease-in-out infinite;
+
+  &:nth-child(1) {
+    width: 600px;
+    height: 600px;
+    top: -200px;
+    left: -200px;
+    background: radial-gradient(circle, var(--lp-ambient-orb-1) 0%, transparent 70%);
+    animation-delay: 0s;
+  }
+
+  &:nth-child(2) {
+    width: 700px;
+    height: 700px;
+    top: 200px;
+    right: -250px;
+    background: radial-gradient(circle, var(--lp-ambient-orb-2) 0%, transparent 70%);
+    animation-delay: -4s;
+  }
+
+  &:nth-child(3) {
+    width: 500px;
+    height: 500px;
+    bottom: 0;
+    left: 30%;
+    background: radial-gradient(circle, var(--lp-ambient-orb-3) 0%, transparent 70%);
+    animation-delay: -8s;
+  }
+}
+
+@keyframes lp-drift {
+  0%, 100% { transform: translate(0, 0); }
+  33%       { transform: translate(40px, -30px); }
+  66%       { transform: translate(-25px, 20px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb { animation: none; }
+}

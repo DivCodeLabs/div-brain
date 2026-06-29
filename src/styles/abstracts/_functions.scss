@@ -1,0 +1,21 @@
+// DivCode — SCSS utility functions
+
+@use "sass:math";
+@use "sass:color";
+
+// px → rem (base 16px)
+@function rem($px) {
+  @return math.div($px, 16) * 1rem;
+}
+
+// Clamp shorthand
+@function fluid($min, $max, $min-vw: 375px, $max-vw: 1400px) {
+  $slope: math.div($max - $min, $max-vw - $min-vw);
+  $intercept: $min - $slope * $min-vw;
+  @return clamp(#{$min}, #{$intercept} + #{$slope * 100}vw, #{$max});
+}
+
+// Alpha variant of a color
+@function alpha($color, $opacity) {
+  @return rgba($color, $opacity);
+}

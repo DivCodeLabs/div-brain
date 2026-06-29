@@ -1,0 +1,93 @@
+/* WindowChrome — frame and inner content adapt together to the landing theme. */
+
+.win {
+  background: rgba(8, 13, 22, 0.94);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  overflow: hidden;
+  backdrop-filter: blur(8px);
+  transition: background 0.3s, border-color 0.3s;
+
+  // Shadow adapts: subtle in light mode, dramatic in dark
+  box-shadow:
+    0 0 0 1px rgba(255, 255, 255, 0.04),
+    var(--lp-win-shadow, 0 40px 80px -20px rgba(0, 0, 0, 0.8), 0 0 120px -40px rgba(36, 187, 229, 0.12));
+}
+
+// Override shadow for light mode
+:global(:root) {
+  --lp-win-shadow:
+    0 20px 60px -8px rgba(15, 30, 55, 0.18),
+    0 4px 16px rgba(15, 30, 55, 0.08);
+}
+
+:global([data-theme="dark"]) {
+  --lp-win-shadow:
+    0 40px 80px -20px rgba(0, 0, 0, 0.8),
+    0 0 120px -40px rgba(36, 187, 229, 0.12);
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 14px;
+  background: rgba(255, 255, 255, 0.03);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  transition: background 0.3s, border-color 0.3s;
+}
+
+.dots {
+  display: flex;
+  gap: 6px;
+  flex: none;
+
+  span {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+
+    &:nth-child(1) { background: #e5484d; }
+    &:nth-child(2) { background: #e0a52a; }
+    &:nth-child(3) { background: #4fd1ad; }
+  }
+}
+
+.url {
+  flex: 1;
+  height: 22px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.3);
+  letter-spacing: 0.01em;
+  max-width: 240px;
+  margin: 0 auto;
+}
+
+.content {
+  overflow: hidden;
+}
+
+// ─── Light mode overrides ─────────────────────────────────────────────────────
+
+:global([data-theme="light"]) .win {
+  background: rgba(255, 255, 255, 0.97);
+  border-color: rgba(0, 0, 0, 0.1);
+  box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.04), var(--lp-win-shadow);
+}
+
+:global([data-theme="light"]) .bar {
+  background: rgba(0, 0, 0, 0.025);
+  border-bottom-color: rgba(0, 0, 0, 0.07);
+}
+
+:global([data-theme="light"]) .url {
+  background: rgba(0, 0, 0, 0.04);
+  border-color: rgba(0, 0, 0, 0.07);
+  color: rgba(0, 0, 0, 0.3);
+}

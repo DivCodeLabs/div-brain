@@ -1,0 +1,130 @@
+@use "@/styles/abstracts" as *;
+
+.section {
+  padding-block: var(--lp-section-py);
+  position: relative;
+}
+
+.inner {
+  max-width: var(--lp-container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+.head {
+  text-align: center;
+  max-width: 580px;
+  margin-inline: auto;
+  margin-bottom: 72px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lp-bl);
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--lp-t-bright);
+  margin-bottom: 16px;
+}
+
+.sub {
+  font-size: 17px;
+  color: var(--lp-t-body);
+  line-height: 1.65;
+}
+
+// ─── Steps ────────────────────────────────────────────────────────────────────
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  position: relative;
+
+  // Connector line between steps
+  &::before {
+    content: "";
+    position: absolute;
+    top: 28px;
+    left: calc(16.66% + 28px);
+    right: calc(16.66% + 28px);
+    height: 1px;
+    background: linear-gradient(90deg, var(--lp-aq), var(--lp-cy), var(--lp-bl));
+    opacity: 0.3;
+    pointer-events: none;
+  }
+
+  @include bp-max(md) {
+    grid-template-columns: 1fr;
+    &::before { display: none; }
+  }
+}
+
+.step {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 28px;
+  background: var(--lp-bg-card);
+  border: 1px solid var(--lp-border);
+  border-radius: var(--lp-radius);
+  transition: border-color 0.25s, background 0.25s;
+
+  &:hover {
+    border-color: var(--lp-border-2);
+    background: var(--lp-bg-card-2);
+  }
+}
+
+.num {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--lp-border-2);
+  background: var(--lp-bg-card-2);
+  display: grid;
+  place-items: center;
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.04em;
+  background: var(--lp-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: transparent;
+  flex: none;
+}
+
+.numWrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  border: 1px solid var(--lp-border-2);
+  background: var(--lp-bg-card-2);
+  display: grid;
+  place-items: center;
+  flex: none;
+}
+
+.stepTitle {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--lp-t-bright);
+  letter-spacing: -0.02em;
+}
+
+.stepBody {
+  font-size: 14px;
+  line-height: 1.7;
+  color: var(--lp-t-body);
+}

@@ -1,0 +1,155 @@
+// DivCode — Dashboard "Premium" skin (Deep Ocean glass).
+// Scoped via [data-skin="premium"] on <html> (synced by DashboardLayout).
+// All classes use .db- prefix for isolation. No CSS Modules — intentional global.
+
+// ─── Accent + glow custom properties ─────────────────────────────────────────
+// Set via inline style on the layout root:  --db-accent, --db-orb-op
+
+[data-skin="premium"] {
+  // Cascade the accent into brand tokens so every component retints
+  --brand-celeste: var(--db-accent, #24bbe5);
+  --accent: var(--db-accent, #24bbe5);
+  --accent-hover: color-mix(in srgb, var(--db-accent, #24bbe5) 80%, #fff);
+  --accent-soft: color-mix(in srgb, var(--db-accent, #24bbe5) 15%, transparent);
+  --accent-soft-fg: var(--db-accent, #24bbe5);
+  --brand-gradient: linear-gradient(115deg,
+    color-mix(in srgb, var(--db-accent, #24bbe5) 60%, #62c4b0) 0%,
+    var(--db-accent, #24bbe5) 52%,
+    color-mix(in srgb, var(--db-accent, #24bbe5) 60%, #548fcc) 100%);
+}
+
+// ─── Dark premium — deep-ocean surfaces ──────────────────────────────────────
+
+[data-skin="premium"][data-theme="dark"] {
+  --bg-app:         transparent;
+  --surface-card:   rgba(255, 255, 255, 0.045);
+  --surface-raised: rgba(255, 255, 255, 0.06);
+  --surface-sunken: rgba(255, 255, 255, 0.025);
+  --surface-hover:  rgba(255, 255, 255, 0.07);
+  --surface-active: rgba(255, 255, 255, 0.10);
+  --border-subtle:  rgba(255, 255, 255, 0.08);
+  --border-default: rgba(255, 255, 255, 0.13);
+  --border-strong:  rgba(255, 255, 255, 0.22);
+  --text-strong:    #eef4fb;
+  --text-body:      #9fb0c4;
+  --text-muted:     #6a7c91;
+  --text-subtle:    #51606f;
+}
+
+// ─── Light premium — frosted light ocean ─────────────────────────────────────
+
+[data-skin="premium"][data-theme="light"] {
+  --bg-app:         transparent;
+  --surface-card:   rgba(255, 255, 255, 0.72);
+  --surface-raised: rgba(255, 255, 255, 0.85);
+  --surface-sunken: rgba(16, 33, 56, 0.03);
+  --surface-hover:  rgba(16, 33, 56, 0.05);
+  --surface-active: rgba(16, 33, 56, 0.08);
+  --border-subtle:  rgba(16, 33, 56, 0.08);
+  --border-default: rgba(16, 33, 56, 0.12);
+  --border-strong:  rgba(16, 33, 56, 0.22);
+  --text-strong:    #0e1a27;
+  --text-body:      #44566a;
+  --text-muted:     #6a7c91;
+}
+
+// ─── Ambient backdrop ─────────────────────────────────────────────────────────
+
+.db-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(36, 187, 229, 0.10), transparent 60%),
+    radial-gradient(90% 60% at 90% 8%,  rgba(84, 143, 204, 0.10), transparent 55%),
+    radial-gradient(80% 70% at 5% 30%,  rgba(98, 196, 176, 0.07), transparent 55%),
+    linear-gradient(180deg, #070c14 0%, #060a11 38%, #05080f 100%);
+}
+
+[data-skin="premium"][data-theme="light"] .db-ambient {
+  background:
+    radial-gradient(120% 80% at 50% -10%, rgba(36, 187, 229, 0.14), transparent 60%),
+    radial-gradient(90% 60% at 90% 8%,  rgba(84, 143, 204, 0.10), transparent 55%),
+    radial-gradient(80% 70% at 5% 30%,  rgba(98, 196, 176, 0.08), transparent 55%),
+    linear-gradient(180deg, #f4f9fd 0%, #eef4fa 42%, #e7eff7 100%);
+}
+
+.db-ambient__grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 0%, transparent 70%);
+          mask-image: radial-gradient(120% 90% at 50% 0%, #000 0%, transparent 70%);
+  opacity: 0.5;
+}
+
+[data-skin="premium"][data-theme="light"] .db-ambient__grid {
+  background-image:
+    linear-gradient(rgba(16, 33, 56, 0.045) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(16, 33, 56, 0.045) 1px, transparent 1px);
+}
+
+// ─── Orbs ─────────────────────────────────────────────────────────────────────
+
+.db-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(60px);
+  opacity: calc(0.55 * var(--db-orb-op, 1));
+  will-change: transform;
+}
+
+.db-orb--a {
+  width: 540px; height: 540px;
+  left: -160px; top: -120px;
+  background: radial-gradient(circle, rgba(98, 196, 176, 0.5), transparent 70%);
+  animation: db-drift1 26s ease-in-out infinite;
+}
+
+.db-orb--b {
+  width: 620px; height: 620px;
+  right: -200px; top: -8%;
+  background: radial-gradient(circle, rgba(36, 187, 229, 0.42), transparent 70%);
+  animation: db-drift2 32s ease-in-out infinite;
+}
+
+.db-orb--c {
+  width: 700px; height: 700px;
+  left: 26%; bottom: -50%;
+  background: radial-gradient(circle, rgba(84, 143, 204, 0.34), transparent 70%);
+  animation: db-drift3 38s ease-in-out infinite;
+}
+
+@keyframes db-drift1 {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(60px, 40px); }
+}
+@keyframes db-drift2 {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(-50px, 60px); }
+}
+@keyframes db-drift3 {
+  0%, 100% { transform: translate(0, 0); }
+  50%       { transform: translate(40px, -50px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .db-orb { animation: none; }
+}
+
+// Particles canvas (reuses .lp-particles class from landing Particles component)
+[data-skin="premium"] .lp-particles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+[data-skin="premium"][data-particles="off"] .lp-particles { display: none; }
+
+[data-skin="premium"][data-theme="light"] .lp-particles { opacity: 0.6; }

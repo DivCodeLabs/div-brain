@@ -1,0 +1,100 @@
+@use "@/styles/abstracts" as *;
+
+.section {
+  padding-block: var(--lp-section-py);
+}
+
+.inner {
+  max-width: var(--lp-container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+.head {
+  text-align: center;
+  max-width: 640px;
+  margin-inline: auto;
+  margin-bottom: 64px;
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lp-cy);
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--lp-t-bright);
+  margin-bottom: 16px;
+}
+
+.sub {
+  font-size: 17px;
+  color: var(--lp-t-body);
+  line-height: 1.65;
+}
+
+// ─── Cards grid ───────────────────────────────────────────────────────────────
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
+
+  @include bp-max(lg) { grid-template-columns: repeat(2, 1fr); }
+  @include bp-max(sm) { grid-template-columns: 1fr; }
+}
+
+.card {
+  background: var(--lp-bg-card);
+  border: 1px solid var(--lp-border);
+  border-radius: var(--lp-radius);
+  padding: 28px;
+  transition: border-color 0.25s, background 0.25s, transform 0.25s;
+
+  &:hover {
+    border-color: var(--lp-border-2);
+    background: var(--lp-bg-card-2);
+    transform: translateY(-3px);
+  }
+}
+
+.iconWrap {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  background: var(--lp-bg-card-2);
+  border: 1px solid var(--lp-border);
+  display: grid;
+  place-items: center;
+  margin-bottom: 20px;
+  color: var(--lp-cy);
+  transition: background 0.25s, box-shadow 0.25s;
+
+  .card:hover & {
+    background: rgba(36, 187, 229, 0.12);
+    box-shadow: 0 0 20px rgba(36, 187, 229, 0.2);
+  }
+}
+
+.cardTitle {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--lp-t-bright);
+  letter-spacing: -0.02em;
+  margin-bottom: 10px;
+}
+
+.cardBody {
+  font-size: 14px;
+  line-height: 1.65;
+  color: var(--lp-t-body);
+}

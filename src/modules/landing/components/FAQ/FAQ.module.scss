@@ -1,0 +1,135 @@
+@use "@/styles/abstracts" as *;
+
+.section {
+  padding-block: var(--lp-section-py);
+}
+
+.inner {
+  max-width: var(--lp-container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: clamp(40px, 6vw, 96px);
+  align-items: start;
+
+  @include bp-max(md) { grid-template-columns: 1fr; }
+}
+
+// ─── Left side ────────────────────────────────────────────────────────────────
+
+.aside {
+  position: sticky;
+  top: calc(var(--lp-nav-h) + 40px);
+}
+
+.tag {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--lp-bl);
+  margin-bottom: 16px;
+}
+
+.title {
+  font-size: clamp(28px, 4vw, 40px);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.1;
+  color: var(--lp-t-bright);
+  margin-bottom: 16px;
+}
+
+.sub {
+  font-size: 16px;
+  color: var(--lp-t-body);
+  line-height: 1.65;
+  margin-bottom: 28px;
+}
+
+.contact {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--lp-cy);
+  text-decoration: none;
+  transition: gap 0.2s;
+
+  &:hover { gap: 12px; }
+}
+
+// ─── Accordion ────────────────────────────────────────────────────────────────
+
+.list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.item {
+  border-bottom: 1px solid var(--lp-border);
+
+  &:first-child { border-top: 1px solid var(--lp-border); }
+}
+
+.trigger {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 0;
+  background: none;
+  border: none;
+  cursor: pointer;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lp-t-strong);
+  transition: color 0.2s;
+
+  &:hover { color: var(--lp-t-bright); }
+
+  &[aria-expanded="true"] {
+    color: var(--lp-t-bright);
+
+    .icon { transform: rotate(45deg); }
+  }
+}
+
+.icon {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 1px solid var(--lp-border-2);
+  display: grid;
+  place-items: center;
+  color: var(--lp-t-muted);
+  flex: none;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s;
+  font-size: 18px;
+  line-height: 1;
+}
+
+.answer {
+  overflow: hidden;
+  transition: max-height 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s;
+  max-height: 0;
+  opacity: 0;
+
+  p {
+    padding-bottom: 20px;
+    font-size: 15px;
+    line-height: 1.7;
+    color: var(--lp-t-body);
+  }
+
+  &.open {
+    max-height: 300px;
+    opacity: 1;
+  }
+}

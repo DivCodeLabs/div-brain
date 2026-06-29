@@ -1,0 +1,405 @@
+@use "@/styles/abstracts" as *;
+
+.hero {
+  position: relative;
+  padding-top: calc(var(--lp-nav-h) + clamp(72px, 10vw, 112px));
+  padding-bottom: clamp(80px, 10vw, 120px);
+  text-align: center;
+  overflow: hidden;
+}
+
+.particles {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.content {
+  position: relative;
+  z-index: 1;
+  max-width: var(--lp-container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+// ─── Pill ─────────────────────────────────────────────────────────────────────
+
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 16px 6px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--lp-border-2);
+  background: var(--lp-bg-card-2);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--lp-t-body);
+  margin-bottom: 32px;
+  animation: lp-fade-up 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  span:first-child {
+    font-size: 11px;
+    font-weight: 800;
+    color: #04121a;
+    background: var(--lp-gradient);
+    border-radius: 999px;
+    padding: 3px 10px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+}
+
+// ─── Heading ──────────────────────────────────────────────────────────────────
+
+.heading {
+  font-size: clamp(38px, 6vw, 76px);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.04em;
+  color: var(--lp-t-bright);
+  margin-bottom: 24px;
+  animation: lp-fade-up 0.8s 0.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  em {
+    font-style: normal;
+    background: var(--lp-gradient);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+  }
+}
+
+.subheading {
+  font-size: clamp(16px, 2vw, 20px);
+  font-weight: 400;
+  line-height: 1.65;
+  color: var(--lp-t-body);
+  max-width: 580px;
+  margin-inline: auto;
+  margin-bottom: 40px;
+  animation: lp-fade-up 0.8s 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+// ─── CTAs ─────────────────────────────────────────────────────────────────────
+
+.ctas {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 48px;
+  animation: lp-fade-up 0.8s 0.26s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.btnPrimary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 700;
+  color: #04121a;
+  background: var(--lp-gradient);
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: opacity 0.2s, transform 0.2s;
+
+  &:hover { opacity: 0.9; transform: translateY(-2px); }
+  &:active { transform: none; }
+}
+
+.btnGhost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 14px 28px;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 600;
+  color: var(--lp-t-strong);
+  background: var(--lp-bg-card-2);
+  border: 1px solid var(--lp-border-2);
+  cursor: pointer;
+  text-decoration: none;
+  transition: background 0.2s, border-color 0.2s, transform 0.2s;
+
+  &:hover {
+    background: var(--lp-bg-card-3);
+    border-color: var(--lp-border-2);
+    transform: translateY(-2px);
+  }
+  &:active { transform: none; }
+}
+
+// ─── Trust badges ─────────────────────────────────────────────────────────────
+
+.trust {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 20px;
+  flex-wrap: wrap;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--lp-t-muted);
+  letter-spacing: 0.02em;
+  margin-bottom: 72px;
+  animation: lp-fade-up 0.8s 0.34s cubic-bezier(0.22, 1, 0.36, 1) both;
+
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-size: 11px;
+  }
+
+  &::before,
+  &::after {
+    content: "";
+    flex: 1;
+    max-width: 120px;
+    height: 1px;
+    background: var(--lp-border);
+  }
+}
+
+// ─── Stage (browser window + floating cards) ──────────────────────────────────
+
+.stage {
+  position: relative;
+  max-width: 960px;
+  margin-inline: auto;
+  animation: lp-fade-up 0.9s 0.4s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.stageGlow {
+  position: absolute;
+  inset: -60px;
+  background: radial-gradient(ellipse at 50% 40%, rgba(36, 187, 229, 0.18) 0%, transparent 65%);
+  pointer-events: none;
+  filter: blur(30px);
+}
+
+.win {
+  position: relative;
+  z-index: 1;
+}
+
+.floatCard {
+  position: absolute;
+  z-index: 2;
+  animation: lp-float 4s ease-in-out infinite;
+
+  &:nth-child(1) {
+    top: 12%;
+    right: -50px;
+    animation-delay: 0s;
+
+    @include bp-max(lg) {
+      right: -20px;
+      transform: scale(0.85);
+      transform-origin: right top;
+    }
+  }
+
+  &:nth-child(2) {
+    bottom: 10%;
+    left: 20%;
+    animation-delay: -2s;
+
+    @include bp-max(lg) {
+      left: 20%;
+      transform: scale(0.85);
+      transform-origin: left bottom;
+    }
+  }
+}
+
+// ─── Responsive ───────────────────────────────────────────────────────────────
+
+@include bp-max(md) {
+  .floatCard { display: none; }
+  .stage { max-width: 100%; }
+}
+
+// ─── Layout: split ───────────────────────────────────────────────────────────
+// Two-column grid: text left, mockup right.
+// aurora and spotlight keep the existing centered layout — split is the only
+// variant that changes the actual grid structure.
+
+.hero[data-layout="split"] {
+  padding-top: calc(var(--lp-nav-h) + clamp(48px, 6vw, 80px));
+  padding-bottom: clamp(48px, 6vw, 80px);
+  text-align: left;
+
+  .content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto auto auto;
+    column-gap: clamp(32px, 5vw, 72px);
+    align-items: start;
+    text-align: left;
+  }
+
+  // ── Left column: all text items ────────────────────────────────────────────
+
+  .pill {
+    grid-column: 1;
+    grid-row: 1;
+    margin-inline: 0;
+  }
+
+  .heading {
+    grid-column: 1;
+    grid-row: 2;
+    font-size: clamp(28px, 4vw, 54px); // smaller for half-width column
+    margin-inline: 0;
+    margin-bottom: 20px;
+  }
+
+  .subheading {
+    grid-column: 1;
+    grid-row: 3;
+    max-width: 100%;
+    margin-inline: 0;
+    margin-bottom: 32px;
+    font-size: clamp(15px, 1.6vw, 18px);
+  }
+
+  .ctas {
+    grid-column: 1;
+    grid-row: 4;
+    justify-content: flex-start;
+    margin-bottom: 28px;
+  }
+
+  .trust {
+    grid-column: 1;
+    grid-row: 5;
+    justify-content: flex-start;
+    margin-bottom: 0;
+
+    // Hide the decorative lines — they only look right when centered
+    &::before,
+    &::after { display: none; }
+  }
+
+  // ── Right column: stage ────────────────────────────────────────────────────
+
+  .stage {
+    grid-column: 2;
+    grid-row: 1 / 6;   // spans all five text rows
+    max-width: 100%;
+    margin-inline: 0;
+    align-self: center;
+  }
+
+  // Float cards: reduce negative offset since stage is narrower in split mode
+  .floatCard {
+    &:nth-child(1) { right: -20px; }
+    &:nth-child(2) { left: 60%; border-radius: 15px; }
+  }
+
+  // ── Responsive: collapse to single column below lg ─────────────────────────
+
+  @include bp-max(lg) {
+    text-align: center;
+
+    .content {
+      grid-template-columns: 1fr;
+    }
+
+    .pill,
+    .heading,
+    .subheading,
+    .ctas,
+    .trust,
+    .stage {
+      grid-column: 1;
+      grid-row: auto;
+    }
+
+    .pill       { margin-inline: auto; }
+    .heading    { font-size: clamp(38px, 6vw, 76px); margin-inline: 0; }
+    .subheading { max-width: 580px; margin-inline: auto; font-size: clamp(16px, 2vw, 20px); }
+    .ctas       { justify-content: center; }
+    .trust {
+      justify-content: center;
+      &::before, &::after { display: block; }
+    }
+    .stage      { max-width: 640px; margin-inline: auto; }
+
+    .floatCard {
+      &:nth-child(1) { right: -20px; }
+      &:nth-child(2) { left: -20px; }
+    }
+  }
+}
+
+// ─── Layout: aurora ──────────────────────────────────────────────────────────
+// Centered layout (unchanged). Adds flowing color-wave overlay behind content.
+
+.hero[data-layout="aurora"] {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(155deg, rgba(36, 187, 229, 0.14) 0%, transparent 38%),
+      linear-gradient(205deg, transparent 48%, rgba(84, 143, 204, 0.11) 100%),
+      linear-gradient(28deg, rgba(98, 196, 176, 0.09) 0%, transparent 44%);
+    animation: aurora-shift 14s ease-in-out infinite alternate;
+  }
+}
+
+// ─── Layout: spotlight ───────────────────────────────────────────────────────
+// Dramatic spotlight from above + deep vignette toward the edges.
+
+.hero[data-layout="spotlight"] {
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 55% 48% at 50% -5%, rgba(36, 187, 229, 0.24) 0%, transparent 68%),
+      radial-gradient(ellipse 100% 80% at 50% 60%, transparent 45%, rgba(4, 8, 16, 0.55) 100%);
+  }
+
+  .stageGlow {
+    background: radial-gradient(
+      ellipse at 50% 40%,
+      rgba(36, 187, 229, 0.28) 0%,
+      transparent 58%
+    );
+    filter: blur(24px);
+  }
+}
+
+// ─── Keyframes ───────────────────────────────────────────────────────────────
+
+@keyframes lp-fade-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes lp-float {
+  0%, 100% { transform: translateY(0); }
+  50%       { transform: translateY(-10px); }
+}
+
+@keyframes aurora-shift {
+  0%   { opacity: 0.7; transform: scale(1)     skewX(0deg); }
+  50%  { opacity: 1;   transform: scale(1.04)  skewX(1deg); }
+  100% { opacity: 0.8; transform: scale(0.98)  skewX(-1deg); }
+}

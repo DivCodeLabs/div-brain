@@ -1,0 +1,115 @@
+// DivCode — SCSS build-time variables
+// These are compile-time constants. For theming, consume CSS custom
+// properties from _root.scss instead.
+
+// ─── Brand raw values (also declared as CSS vars in _root.scss) ───
+$brand-acua:          #62c4b0;
+$brand-celeste:       #24bbe5;
+$brand-azul:          #548fcc;
+$brand-verde:         #14b28c;
+$brand-azul-brillante:#04a9d3;
+$brand-azul-oscuro:   #2f67b2;
+
+// ─── Primary ramp ─────────────────────────────────────────────────
+$primary-50:  #eef4fb;
+$primary-100: #d7e6f6;
+$primary-200: #b0ccec;
+$primary-300: #7facde;
+$primary-400: #5189cb;
+$primary-500: #2f67b2;
+$primary-600: #285a9d;
+$primary-700: #214a82;
+$primary-800: #1b3c69;
+$primary-900: #162f52;
+
+// ─── Neutral ramp ─────────────────────────────────────────────────
+$neutral-0:   #ffffff;
+$neutral-25:  #fbfcfe;
+$neutral-50:  #f6f8fb;
+$neutral-100: #eef1f6;
+$neutral-200: #e2e8f0;
+$neutral-300: #cfd8e3;
+$neutral-400: #aab6c6;
+$neutral-500: #7c8a9c;
+$neutral-600: #586675;
+$neutral-700: #3e4a59;
+$neutral-800: #28323f;
+$neutral-900: #19212b;
+$neutral-950: #0f151c;
+
+// ─── Status ───────────────────────────────────────────────────────
+$success: #14b28c;
+$warning: #e0a52a;
+$danger:  #e5484d;
+$info:    #04a9d3;
+
+// ─── Typography ───────────────────────────────────────────────────
+$font-sans: "Mulish", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+$font-mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+// ─── Type scale (14px product base) ──────────────────────────────
+$text-xs:   0.75rem;    // 12px
+$text-sm:   0.8125rem;  // 13px
+$text-base: 0.875rem;   // 14px
+$text-md:   1rem;       // 16px
+$text-lg:   1.125rem;   // 18px
+$text-xl:   1.375rem;   // 22px
+$text-2xl:  1.75rem;    // 28px
+$text-3xl:  2.25rem;    // 36px
+$text-4xl:  3rem;       // 48px
+
+// ─── Font weights ─────────────────────────────────────────────────
+$fw-light:    300;
+$fw-regular:  400;
+$fw-medium:   500;
+$fw-semibold: 600;
+$fw-bold:     700;
+
+// ─── Line heights ─────────────────────────────────────────────────
+$lh-tight:   1.15;
+$lh-snug:    1.3;
+$lh-normal:  1.5;
+$lh-relaxed: 1.65;
+
+// ─── Letter spacing ───────────────────────────────────────────────
+$ls-tighter: -0.02em;
+$ls-tight:   -0.011em;
+$ls-normal:  0;
+$ls-wide:    0.04em;
+$ls-wider:   0.12em;
+
+// ─── Spacing (4px base grid) ──────────────────────────────────────
+$space-1:  0.25rem;   //  4px
+$space-2:  0.5rem;    //  8px
+$space-3:  0.75rem;   // 12px
+$space-4:  1rem;      // 16px
+$space-5:  1.25rem;   // 20px
+$space-6:  1.5rem;    // 24px
+$space-8:  2rem;      // 32px
+$space-10: 2.5rem;    // 40px
+$space-12: 3rem;      // 48px
+$space-16: 4rem;      // 64px
+$space-20: 5rem;      // 80px
+$space-24: 6rem;      // 96px
+
+// ─── Radii ────────────────────────────────────────────────────────
+$radius-xs:   4px;
+$radius-sm:   6px;
+$radius-md:   8px;
+$radius-lg:   12px;
+$radius-xl:   16px;
+$radius-2xl:  20px;
+$radius-full: 9999px;
+
+// ─── Layout ───────────────────────────────────────────────────────
+$sidebar-w:           256px;
+$sidebar-w-collapsed: 64px;
+$topbar-h:            60px;
+$content-max:         1400px;
+
+// ─── Motion ───────────────────────────────────────────────────────
+$ease-out:    cubic-bezier(0.16, 1, 0.3, 1);
+$ease-in-out: cubic-bezier(0.45, 0, 0.2, 1);
+$dur-fast:    120ms;
+$dur-base:    180ms;
+$dur-slow:    260ms;

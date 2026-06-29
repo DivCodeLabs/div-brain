@@ -1,0 +1,51 @@
+@use "@/styles/abstracts" as *;
+
+.section {
+  padding-block: 56px;
+  border-top: 1px solid var(--lp-border);
+  border-bottom: 1px solid var(--lp-border);
+}
+
+.inner {
+  max-width: var(--lp-container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+}
+
+.label {
+  text-align: center;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--lp-t-dim);
+  margin-bottom: 28px;
+}
+
+.logos {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(24px, 5vw, 64px);
+  flex-wrap: wrap;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--lp-t-dim);
+  opacity: 0.5;
+  transition: opacity 0.25s;
+
+  &:hover { opacity: 0.85; }
+
+  svg {
+    width: 20px;
+    height: 20px;
+    opacity: 0.6;
+  }
+}

@@ -1,0 +1,7 @@
+// DivCode — Abstracts barrel
+// Import this in component SCSS files: @use "@/styles/abstracts" as *;
+
+@forward "variables";
+@forward "functions";
+@forward "breakpoints";
+@forward "mixins";

@@ -1,0 +1,39 @@
+// DivCode — Breakpoint system
+// Mobile-first. Mirrors the DS breakpoints from landing.css.
+
+@use "sass:map";
+
+$breakpoints: (
+  "sm":  480px,
+  "md":  768px,
+  "lg":  1024px,
+  "xl":  1280px,
+  "2xl": 1400px,
+);
+
+// Usage: @include bp(md) { ... }  → min-width (mobile-first, upward)
+@mixin bp($key) {
+  $val: map.get($breakpoints, $key);
+  @if $val == null {
+    @error "Unknown breakpoint '#{$key}'. Available: #{map.keys($breakpoints)}";
+  }
+  @media (min-width: #{$val}) {
+    @content;
+  }
+}
+
+// Usage: @include bp-max(md) { ... }  → max-width (downward)
+@mixin bp-max($key) {
+  $val: map.get($breakpoints, $key);
+  @if $val == null {
+    @error "Unknown breakpoint '#{$key}'. Available: #{map.keys($breakpoints)}";
+  }
+  @media (max-width: calc(#{$val} - 1px)) {
+    @content;
+  }
+}
+
+// DS-named aliases used in components
+@mixin mobile  { @include bp-max(md) { @content; } }
+@mixin tablet  { @include bp(md)     { @content; } }
+@mixin desktop { @include bp(lg)     { @content; } }

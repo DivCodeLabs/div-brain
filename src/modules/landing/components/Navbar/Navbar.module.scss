@@ -1,0 +1,198 @@
+@use "@/styles/abstracts" as *;
+
+.nav {
+  position: fixed;
+  top: 0;
+  inset-inline: 0;
+  z-index: 100;
+  height: var(--lp-nav-h);
+  display: flex;
+  align-items: center;
+  transition: background 0.3s ease, backdrop-filter 0.3s ease, border-color 0.3s ease;
+  border-bottom: 1px solid transparent;
+
+  &.scrolled {
+    background: var(--lp-nav-bg-scrolled);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border-color: var(--lp-border);
+  }
+}
+
+.inner {
+  width: 100%;
+  max-width: var(--lp-container);
+  margin-inline: auto;
+  padding-inline: clamp(20px, 5vw, 64px);
+  display: flex;
+  align-items: center;
+  gap: 40px;
+}
+
+// ─── Logo ─────────────────────────────────────────────────────────────────────
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  flex: none;
+
+  span {
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    color: var(--lp-t-bright);
+  }
+}
+
+.logo {
+  width: 28px;
+  height: 28px;
+}
+
+// ─── Nav links ────────────────────────────────────────────────────────────────
+
+.links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex: 1;
+
+  a {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--lp-t-body);
+    text-decoration: none;
+    padding: 6px 14px;
+    border-radius: 8px;
+    transition: color 0.2s, background 0.2s;
+
+    &:hover {
+      color: var(--lp-t-bright);
+      background: var(--lp-bg-card-2);
+    }
+  }
+}
+
+// ─── Actions ──────────────────────────────────────────────────────────────────
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  margin-left: auto;
+}
+
+.btnGhost {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--lp-t-body);
+  padding: 8px 18px;
+  border-radius: 10px;
+  border: none;
+  background: none;
+  cursor: pointer;
+  transition: color 0.2s, background 0.2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+
+  &:hover {
+    color: var(--lp-t-bright);
+    background: var(--lp-bg-card-2);
+  }
+}
+
+.btnPrimary {
+  font-size: 14px;
+  font-weight: 700;
+  color: #04121a;
+  padding: 9px 22px;
+  border-radius: 10px;
+  border: none;
+  background: var(--lp-gradient);
+  cursor: pointer;
+  transition: opacity 0.2s, transform 0.2s;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+
+  &:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: none;
+  }
+}
+
+// ─── Mobile hamburger ─────────────────────────────────────────────────────────
+
+.burger {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  padding: 8px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  margin-left: auto;
+
+  span {
+    display: block;
+    width: 22px;
+    height: 2px;
+    background: var(--lp-t-body);
+    border-radius: 2px;
+    transition: transform 0.2s, opacity 0.2s;
+  }
+}
+
+.mobileMenu {
+  display: none;
+  position: fixed;
+  inset: var(--lp-nav-h) 0 0;
+  background: var(--lp-bg);
+  backdrop-filter: blur(20px);
+  z-index: 99;
+  padding: 24px clamp(20px, 5vw, 64px);
+  flex-direction: column;
+  gap: 4px;
+  border-top: 1px solid var(--lp-border);
+
+  &.open { display: flex; }
+
+  a {
+    font-size: 18px;
+    font-weight: 600;
+    color: var(--lp-t-body);
+    text-decoration: none;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--lp-border);
+    transition: color 0.2s;
+
+    &:hover { color: var(--lp-t-bright); }
+  }
+
+  .btnPrimary {
+    margin-top: 20px;
+    width: 100%;
+    text-align: center;
+    padding: 14px;
+    font-size: 16px;
+    border-radius: 12px;
+    justify-content: center;
+  }
+}
+
+// ─── Responsive ───────────────────────────────────────────────────────────────
+
+@include bp-max(md) {
+  .links { display: none; }
+  .actions .btnGhost,
+  .actions .btnPrimary { display: none; }
+  .burger { display: flex; }
+}
